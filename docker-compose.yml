@@ -1,0 +1,67 @@
+version: "3.8"
+
+x-common-env: &common_env
+  OCR_LANG: "eng"
+  SAVE_OCR_JSON: "true"
+  OCR_JSON_DIR: "/app/_ocr_json_api"
+  HISTORY_DIR: "/app/_history"
+  TESSERACT_CMD: "/usr/bin/tesseract"
+  PATH_MAP_FROM: "C:\\Users\\yash"
+  PATH_MAP_TO: "/host"
+
+services:
+  cls_100:
+    build: { context: . }
+    image: ocr-classifier:latest
+    container_name: ocr-classifier-100
+    ports: [ "8001:8000" ]
+    environment:
+      <<: *common_env
+      MODEL_PATH: "/app/models/best_model_100.pkl"
+    volumes:
+      - ./_ocr_json_api/100:/app/_ocr_json_api
+      - ./_history/100:/app/_history
+      - C:/Users/yash:/host:ro
+    restart: unless-stopped
+
+  cls_200:
+    build: { context: . }
+    image: ocr-classifier:latest
+    container_name: ocr-classifier-200
+    ports: [ "8002:8000" ]
+    environment:
+      <<: *common_env
+      MODEL_PATH: "/app/models/best_model_200.pkl"
+    volumes:
+      - ./_ocr_json_api/200:/app/_ocr_json_api
+      - ./_history/200:/app/_history
+      - C:/Users/yash:/host:ro
+    restart: unless-stopped
+
+  cls_500:
+    build: { context: . }
+    image: ocr-classifier:latest
+    container_name: ocr-classifier-500
+    ports: [ "8005:8000" ]
+    environment:
+      <<: *common_env
+      MODEL_PATH: "/app/models/best_model_500.pkl"
+    volumes:
+      - ./_ocr_json_api/500:/app/_ocr_json_api
+      - ./_history/500:/app/_history
+      - C:/Users/yash:/host:ro
+    restart: unless-stopped
+
+  cls_best:
+    build: { context: . }
+    image: ocr-classifier:latest
+    container_name: ocr-classifier-best
+    ports: [ "8010:8000" ]
+    environment:
+      <<: *common_env
+      MODEL_PATH: "/app/models/best_model.pkl"
+    volumes:
+      - ./_ocr_json_api/best:/app/_ocr_json_api
+      - ./_history/best:/app/_history
+      - C:/Users/yash:/host:ro
+    restart: unless-stopped
